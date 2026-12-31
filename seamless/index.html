@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>โต๊ะทำลาย Seamless</title>
+<meta name="claude:search" content="Seamless pattern maker and product mockup tool in Thai. Add your own motif drawings, pick from 14 clearly different pattern layouts, design your own gingham, plaid, stripe and checkerboard backgrounds in smooth, painted or your own hand-drawn strokes, recolor the whole pattern, explore variations, check the seams, and export a tile. Twenty-eight real product photos (table cloth, ten cushions, gifts, cards, frames, notebook, tote, envelopes) and five cover pictures take on the pattern in one tap, with backdrop colours and text labels. Works on phone, tablet and computer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=DM+Sans:wght@400;500;600&family=Inter:wght@400;500&family=Mali:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fffcf6;--panel:#f7f4ed;--ink:#383a34;--soft:#67625a;--line:#ded7cb;--desk:#ede7db;--field:#f7f4ed;--key:#49583f;--on:#fffcf6;--pick:#78866b;--red:#94533c;--leaf:#49583f}
+:root[data-look=oat]{--bg:#fffcf6;--panel:#ede7db;--desk:#e2d9c8;--field:#f4efe5;--line:#d3c9b8;--soft:#5f5a52}
+:root[data-look=linen]{--bg:#fff;--panel:#fffcf6;--desk:#f4f0e7;--field:#faf7f0}
+:root[data-look=sage]{--panel:#eef0e8;--desk:#dde2d4;--field:#f3f5ee;--line:#cbd2c0;--soft:#5a6154}
+:root[data-look=terra]{--panel:#f8efe8;--desk:#eddcd0;--field:#fbf4ee;--line:#e2cfc2;--key:#8a4d38;--pick:#b87961}
+:root[data-look=dark]{color-scheme:dark;--bg:#2b2a26;--panel:#24231f;--ink:#f0eadd;--soft:#b9b1a2;--line:#48443c;--desk:#1b1a17;--field:#33312c;--key:#b4c2a5;--on:#23271e;--pick:#94a386;--red:#e6a68d;--leaf:#b4c2a5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--panel);color:var(--ink);font:15px/1.55 'DM Sans','Noto Sans Thai',sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;margin:0;line-height:1.3}
+h1{font-size:20px;color:var(--key)}h2{font-size:15px}
+p{margin:0}small{font-size:13px;color:var(--soft)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],[aria-selected=true]{border-color:var(--pick);box-shadow:inset 0 0 0 1.5px var(--pick)}
+.go{background:var(--key);border-color:var(--key);color:var(--on);font-weight:600}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+header,.crumb,footer{display:flex;align-items:center;gap:8px;margin:0 16px}
+header{padding:10px 0;border-bottom:1px solid var(--line)}header h1{line-height:1.2}header div{margin-inline-end:auto}
+.ico{border:0;background:none;padding:0;width:44px;display:grid;place-items:center;border-radius:10px}.ico[aria-pressed=true]{background:var(--desk);box-shadow:none}
+.crumb{min-height:52px;justify-content:space-between}.crumb button{border:0;background:none;padding:0;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crumb b{font-weight:500}.crumb button:hover b,footer button:hover{text-decoration:underline}
+#saved{flex:none;color:var(--leaf)}#saved.no{color:var(--red)}
+footer{border-top:1px solid var(--line);min-height:48px;justify-content:space-between;font-size:14px}footer button{border:0;background:none;padding:0;color:var(--soft);flex:none}
+main{display:grid;grid-template-columns:264px minmax(0,1fr) 296px;gap:16px;padding:0 16px 14px}
+.panel{background:var(--bg);border-radius:12px;padding:14px;display:grid;gap:16px;align-content:start}
+#left{display:flex;flex-direction:column;gap:0}#shelf{flex:1;min-height:0}
+#secs{display:grid;border-top:1px solid var(--line);margin-top:14px;padding-top:10px}#secs h2{padding:4px 0}
+#secs button{border:0;background:none;display:flex;gap:10px;align-items:center;padding:4px 6px;min-height:40px;box-shadow:none;border-radius:8px}#secs button[aria-pressed=true]{background:var(--desk);font-weight:500}#secs [data-s=adj]{display:none}#secs svg{width:18px;height:18px}
+.tabs{display:flex;gap:4px;justify-content:center}.tabs button{border:0;background:none;box-shadow:none;color:var(--soft);padding:6px 10px}.tabs [aria-selected=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--key);border-radius:0}
+.desk{display:flex;flex-direction:column;gap:6px;align-items:center;min-height:0}
+.view{flex:0 1 auto;aspect-ratio:1;min-height:0;width:100%;position:relative;container-type:size}
+.frame{position:absolute;inset:0;margin:auto;width:min(100cqw,100cqh);height:min(100cqw,100cqh);overflow:hidden;border:8px solid var(--desk);border-radius:16px;background:var(--desk);touch-action:pan-y}
+.frame.zoomed,.frame.edit{touch-action:none}.frame.zoomed{cursor:grab}
+.frame canvas{width:100%;height:100%;display:block;border-radius:8px;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/24px 24px;will-change:transform}
+.frame.edit canvas{touch-action:none;cursor:default}
+#mock{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;border-radius:14px}
+#zoom-t{min-width:56px;border:0;background:none;padding:0;box-shadow:none;font:400 14px Inter,sans-serif}
+.focus :is(#left,#right,#panel-mock,#panel-explore){display:none!important}main.focus{grid-template-columns:minmax(0,1fr)!important}
+#layers,#hist{display:grid;gap:4px;margin:0;padding:0;list-style:none}#layers li{display:flex;gap:4px}#layers li>button:first-child,#hist button{flex:1;width:100%;display:flex;gap:10px;align-items:center;text-align:start;padding:4px 8px;font-size:14px}#layers li>button{white-space:nowrap}#layers canvas{width:30px;height:30px;object-fit:contain;flex:none}#hist .later{opacity:.55}
+.motif i{position:absolute;inset:auto 0 0;background:var(--desk);font:500 12px/1.7 'DM Sans','Noto Sans Thai',sans-serif;border-radius:0 0 9px 9px;text-align:center}
+#tn-go{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}#tn-dots{display:flex}#tn-dots i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);margin-inline-start:-5px}#tn-dots i:first-child{margin:0}
+#tn .one{display:grid;gap:3px}#tn .was{padding:0;min-height:28px;width:46px;border-radius:8px;font-size:14px;line-height:1}#tn .was[disabled]{visibility:hidden}#tn-dials{gap:6px}#tn-dials .sl span{grid-column:1/3}
+#bk-t{width:100%}#bk-pals,.pals{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#bk-pals button,.pals button{padding:0;min-height:36px;overflow:hidden;display:flex}#bk-pals i,.pals i{flex:1;align-self:stretch}
+#bk-ui{gap:8px}#bk-ui .sl span{grid-column:1/3}.cols{display:flex;flex-wrap:wrap;gap:8px}.cols label{display:grid;gap:2px;font-size:13px;color:var(--soft);justify-items:center}.cols input[type=color]{width:46px}
+.ln{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px}.ln .row{justify-content:space-between}.ln .row button,.cols button{padding:4px 10px;font-size:14px}
+.imp{position:sticky;bottom:0;display:grid;justify-items:center;gap:2px;width:100%;padding:10px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar{justify-content:center;width:100%;gap:2px}#bar-edit{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:safe center;gap:6px;min-height:48px}#bar-edit>*{flex:none}#bar-edit button{padding:6px 11px;font-size:14px}#e-hint{flex:1 1 160px!important;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{flex:none;padding:6px 11px;font-size:13.5px}
+.lib{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.lib .card>button:first-child{padding:4px 4px 6px;font-size:12.5px;line-height:1.25;display:grid;gap:5px;overflow-wrap:anywhere}.lib canvas{width:100%;aspect-ratio:1;border-radius:6px;background:var(--field)}
+.lib .fav{position:absolute;top:0;inset-inline-end:0;width:44px;height:44px;min-height:0;padding:0;border:0;background:none;box-shadow:none;font-size:17px;line-height:1;z-index:1;color:#fff}
+.sl{display:grid;grid-template-columns:1fr 32px 50px;gap:0 2px;align-items:center}.sl>*{grid-row:1}.sl span{font-size:14px}.sl button{grid-column:2}.sl input[type=number]{grid-column:3}#sl-main,#sl-more{gap:4px}.sl input[type=range]{grid-column:1/-1;grid-row:2;height:28px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.sl input[type=number]{width:100%;min-height:32px;padding:0 2px;border-color:transparent;background:none;text-align:end;font:400 14px Inter,sans-serif;appearance:textfield;-moz-appearance:textfield}.sl input[type=number]::-webkit-inner-spin-button{display:none}.sl input[type=number]:hover{border-color:var(--line)}
+.sl button{padding:0;min-height:32px;border:0;background:none;position:relative}.sl button::after{content:'';position:absolute;inset:-6px}.sl button:disabled{visibility:hidden}
+.sl input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pick) var(--p,50%),var(--line) 0)}.sl input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pick) var(--p,50%),var(--line) 0)}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--key);border:2px solid var(--bg)}.sl input::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--key);border:2px solid var(--bg)}details{display:grid;gap:10px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--key);font-weight:500}summary::before{content:"+";width:20px;font-size:18px}details[open]>summary::before{content:"–"}details>*+*{margin-top:10px}
+#explore{flex:1;width:100%;overflow:auto;display:grid;gap:20px;align-content:start}.vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.var{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:8px;align-content:start}.var canvas{width:100%;aspect-ratio:1;border-radius:8px;background:var(--field)}.var.now{border-color:var(--pick)}.var .row button{flex:1 1 auto;padding:6px 8px;font-size:14px}
+#findings{display:grid;gap:8px;margin:0;padding:0;list-style:none}#findings li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}#findings li.warn{border-color:var(--red)}
+#info{font:400 13px Inter,"Noto Sans Thai",sans-serif;color:var(--soft)}
+section{display:grid;gap:10px}
+.motifs{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.motif{position:relative}
+.motif>button:first-child{width:100%;padding:4px;display:grid;gap:2px;justify-items:center;font-size:13px;line-height:1.2;background:var(--field)}
+.motif canvas{width:100%;aspect-ratio:1;object-fit:contain}
+.motif .x{position:absolute;top:2px;inset-inline-end:2px;min-height:0;width:22px;height:22px;font-size:13px;color:var(--soft);padding:0;border-radius:50%;line-height:1}
+.motif .x::after{content:'';position:absolute;inset:-8px}
+label.s{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;min-height:36px}
+input[type=range]{width:100%;accent-color:var(--key);height:32px}
+output{font-size:14px;text-align:end;font-variant-numeric:tabular-nums}
+.sw{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%}
+input[type=color]{width:52px;height:40px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--key)}
+.chk{display:flex;gap:10px;align-items:center;min-height:36px}
+select{min-height:44px;max-width:100%;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#seam{font-weight:500}#seam.ok{color:var(--leaf)}#seam.no{color:var(--red)}
+.mocks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#mocks,#favs,#covers{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.card{position:relative}.card>button:first-child{width:100%;height:100%;align-content:start}
+.mocks .fav{position:absolute;top:0;inset-inline-end:0;width:44px;height:44px;min-height:0;padding:0;border:0;background:none;box-shadow:none;place-items:center;font-size:19px;line-height:1;z-index:1;color:#fff}
+.fav::before{content:'';position:absolute;inset:7px;border-radius:50%;background:#1d241bb0;z-index:-1}.fav[aria-pressed=true]{color:#ffc2a8}
+.mocks button{padding:4px 4px 6px;font-size:14px;display:grid;gap:4px}
+.mocks canvas{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--field)}
+.fields{display:grid;gap:12px}.fields>label{display:grid;gap:4px}
+.fl{display:grid;gap:4px}#projects[open]{display:grid;gap:14px}#export[open]{display:grid;gap:26px}#comp{width:100%;background:var(--desk);border-color:transparent;text-overflow:ellipsis}.wide{width:100%}
+.proj{display:flex;gap:8px;margin-bottom:8px}.proj>button:first-child{flex:1;display:grid;grid-template-columns:52px 1fr;gap:0 12px;text-align:start;align-items:center;min-height:64px}.proj img{width:52px;height:52px;margin:0;object-fit:cover;border-radius:6px;grid-row:span 2}.proj b,.proj small{grid-column:2;overflow-wrap:anywhere}
+input[type=number]{width:104px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+input[type=text],input[type=search],textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+#info{border:0;background:none}.drop{outline:3px dashed var(--pick);outline-offset:-10px}
+dialog{border:0;border-radius:14px;padding:18px;width:min(560px,94vw);background:var(--bg);color:var(--ink)}
+#tips{width:min(720px,94vw);max-height:90dvh;padding:0 18px 18px}#tips .top{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -18px 14px;padding:12px 18px 0;border-bottom:1px solid var(--line)}#tips .top .row{justify-content:space-between}#tips .tabs{justify-content:start}#tips-body{display:grid;gap:26px}#tips h3{margin:0;font-size:16px;font-weight:600;line-height:1.4}.tip{display:grid;gap:8px;justify-items:start}.tip p{max-width:62ch}.tip .pair{display:flex;gap:10px;width:100%}.tip figure{margin:0;flex:0 1 220px}.tip figure canvas{width:100%;aspect-ratio:1;border-radius:8px;background:var(--field);display:block}.tip figcaption{font-size:13px;color:var(--soft);margin-top:4px}.strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}#tips ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}#tips li{display:grid;grid-template-columns:22px 1fr}#tips li.see::before{content:"•";color:var(--red);font-weight:700}#tips li.ok::before{content:"✓";color:var(--leaf)}
+dialog::backdrop{background:#000a}
+dialog img{width:100%;max-height:56vh;object-fit:contain;display:block;margin:10px 0;background:var(--desk);-webkit-touch-callout:default}
+#toast{position:fixed;inset-inline:16px;bottom:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9}
+#toast button{color:var(--ink)}
+.lib h3{grid-column:1/-1;margin:8px 0 0;font-size:14px;font-weight:600}.lib h3:first-child{margin:0}
+.seg{display:grid;grid-template-columns:repeat(3,auto);gap:4px}.seg button{padding:4px 6px;font-size:14px;line-height:1.25}
+.fields>label.chk{display:flex;gap:10px}.strokes{display:flex;flex-wrap:wrap;gap:8px}.strokes div{position:relative}.strokes div>button:first-child{padding:4px;background:var(--field)}.strokes canvas{width:36px;height:48px;display:block}.strokes .x{position:absolute;top:-8px;inset-inline-end:-8px;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;line-height:1;font-size:14px}.strokes .x::after{content:'';position:absolute;inset:-8px}
+@media(min-width:740px){
+ body{height:100dvh;min-height:560px;display:flex;flex-direction:column}main{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ #shelf,.panel:not(#left){overflow-y:auto;scrollbar-width:thin}#shelf{padding:0 6px 4px 0;overflow-x:hidden}
+}
+@media(min-width:740px) and (max-height:800px){#secs button{min-height:36px;padding-block:2px}#secs{margin-top:8px;padding-top:6px}}
+@media(min-width:740px) and (max-width:1179px){main{grid-template-columns:186px minmax(0,1fr) 204px;gap:10px;padding-inline:10px}main[data-mode=mock],main[data-mode=explore]{grid-template-columns:186px minmax(0,1fr) 240px}.panel{padding:12px 10px}header,.crumb,footer{margin-inline:12px}}
+@media(max-width:739px){
+ main{display:flex;flex-direction:column;gap:12px;padding:0 12px 24px}header,.crumb,footer{margin-inline:14px}.crumb{min-height:44px}
+ .desk{order:-1;position:sticky;top:0;z-index:2;background:var(--panel);margin:0 -12px;padding:0 12px 6px;gap:2px}.view{flex:none;aspect-ratio:auto;height:min(44vh,92vw)}#bar-pattern{flex-wrap:nowrap;gap:0}#bar-pattern .ico{width:40px}#vn{padding:0 4px;min-width:0}#zoom-t{min-width:48px}main.focus .view{height:min(74vh,96vw)}main[data-mode=explore] .desk{position:static}
+ #secs{order:-1;margin:0 0 14px;padding:0 0 10px;border:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}#secs h2,#secs svg{display:none}#secs button{flex:none;padding:6px 10px;min-height:44px}#secs [data-s=adj]{display:flex}main[data-s=adj] #left{padding-bottom:0}
+ main:not([data-s=adj]) #right,main:not([data-mode=pattern]) :is(#left,#right){display:none}.motifs{grid-template-columns:repeat(4,1fr)}.lib{grid-template-columns:repeat(3,1fr)}.imp{position:static}
+ .vars{grid-template-columns:repeat(2,1fr);gap:10px}
+}
+@media(max-width:739px) and (max-height:640px){.desk{position:static}}#stage{will-change:transform}@media(prefers-reduced-motion:no-preference){button{transition:border-color .15s}}
+</style></head><body>
+<svg hidden><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 4v6h-6M20 10a8.500 8.500 0 1 0 .3 5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="m5 3 14 7-6 2.500L10.500 19z"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6a1.500 1.500 0 0 1 3 0v5-7a1.500 1.500 0 0 1 3 0v7-5a1.500 1.500 0 0 1 3 0v8a7 7 0 0 1-7 7c-3 0-4-1.500-6.500-6a1.500 1.500 0 0 1 2.600-1.500L8 15z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 4v16M4 12h16"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m20 20-4.900-4.900M7.500 10.500h6"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m20 20-4.900-4.900M7.500 10.500h6M10.500 7.500v6"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-motif" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.500"/><path d="m4 17 5-4 4 3 3-3 4 4"/></symbol><symbol id="i-layer" viewBox="0 0 24 24"><path d="M4 5h16v5H4zM4 14h16M4 18h16"/></symbol><symbol id="i-lib" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/></symbol><symbol id="i-color" viewBox="0 0 24 24"><path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.500 0 2-1 1.500-2-.7-1.600.3-3 2-3H18c1.500 0 2.500-1.200 2.500-3 0-5-4-9-8.500-9z"/><circle cx="8" cy="11" r=".8"/><circle cx="11.500" cy="7.500" r=".8"/><circle cx="16" cy="9.500" r=".8"/></symbol><symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 4v5h5M4.500 9A8.500 8.500 0 1 1 3.500 13M12 8v5l3 2"/></symbol></svg>
+<header><div><h1>Sprig &amp; Sol</h1><small>Pattern studio</small></div>
+  <button id="undo" class="ico" aria-label="Undo" title="ย้อนกลับ"><svg class="i"><use href="#i-undo"/></svg></button><button id="redo" class="ico" aria-label="Redo" title="ทำซ้ำ"><svg class="i"><use href="#i-redo"/></svg></button><button id="to-tips">Tips</button><button id="to-export" class="go">Export</button></header>
+<div class="crumb"><button id="proj" title="เปิดรายการโปรเจกต์">My studio / <b id="proj-name"></b></button><small id="saved" role="status"></small></div>
+<main data-mode="pattern" data-s="motif">
+  <div class="panel" id="left"><div id="shelf">
+    <section id="motif-box" data-s="motif"><h2>My motifs</h2>
+      <div class="motifs" id="motifs"></div>
+      <button class="imp" id="add"><span aria-hidden="true">+</span>Import</button>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+      <small id="motif-note"></small>
+      <details><summary>ตัวเลือก motifs</summary><label class="chk"><input type="checkbox" id="split">แยกให้อัตโนมัติถ้ารูปเดียวมีหลายชิ้น</label>
+      <small>PNG พื้นใสดีที่สุด รูปพื้นสีเรียบจะตัดพื้นให้ แตะที่ชิ้นเพื่อกำหนดเป็นชิ้นเด่นหรือชิ้นเล็ก</small><div><button id="clear">ล้างทั้งหมด</button></div></details>
+    </section>
+    <section data-s="layer" hidden><h2>Layers</h2><small id="layer-note"></small><ul id="layers"></ul></section>
+    <section data-s="lib" hidden><h2>Layouts</h2>
+      <div class="lib" id="lib"></div>
+    </section>
+    <section data-s="color" hidden><h2>Colors</h2><small>สีของลาย แตะสีเพื่อเปลี่ยน</small>
+      <div class="cols" id="tn"></div><small id="tn-note"></small>
+      <div class="cols"><button id="tn-mix">สลับสี</button><button id="tn-off">คืนสีเดิม</button></div>
+      <small>ชุดสีสำเร็จ</small><div class="pals" id="tn-sets"></div>
+      <label class="chk"><input type="checkbox" id="tn-bg">เปลี่ยนสีพื้นหลังตามชุดด้วย</label>
+      <div class="fields" id="tn-dials"></div>
+      <small>สีพื้นหลัง</small>
+      <div class="row" id="bgs"></div>
+      <label class="row">เลือกสีเอง <input type="color" id="bg"></label><label class="row" id="band-l">สีลายพื้นหลัง <input type="color" id="band"></label>
+      <label class="chk"><input type="checkbox" id="clearbg">พื้นหลังโปร่งใส</label>
+      <label class="fl">ธีมหน้าจอ (ไม่มีผลกับลาย)<select id="look"><option value="paper">Warm Paper</option><option value="oat">Oat Milk</option><option value="linen">Linen Studio</option><option value="sage">Sage Studio</option><option value="terra">Terracotta Studio</option><option value="dark">Warm Dark</option></select></label>
+    </section>
+    <section data-s="hist" hidden><h2>History</h2><small>แตะเพื่อกลับไปขั้นนั้น เก็บ 60 ขั้นล่าสุด และเริ่มใหม่เมื่อปิดหน้านี้หรือแก้ motifs ลายที่อยากเก็บถาวรให้กด "เก็บไว้" ใน Explore variations</small><ul id="hist"></ul></section>
+    </div>
+    <nav id="secs" aria-label="Workspace"><h2>Workspace</h2><button data-s="motif"><svg class="i"><use href="#i-motif"/></svg>Motifs</button><button data-s="adj">Composition</button><button data-s="layer"><svg class="i"><use href="#i-layer"/></svg>Layers</button><button data-s="lib"><svg class="i"><use href="#i-lib"/></svg>Layouts</button><button data-s="color"><svg class="i"><use href="#i-color"/></svg>Colors</button><button data-s="hist"><svg class="i"><use href="#i-hist"/></svg>History</button></nav>
+  </div>
+  <div class="desk">
+    <div role="tablist" class="tabs"><button role="tab" id="tab-tile">Tile</button><button role="tab" id="tab-repeat">Repeat</button><button role="tab" id="tab-mock">Mockup</button></div>
+    <div id="explore" hidden><div class="vars" id="vars"></div><section id="saved-box"><h2>ลายที่เก็บไว้</h2><small id="saves-note"></small><div class="vars" id="saves"></div></section></div>
+    <div class="view" id="view"><div class="frame" id="frame"><canvas id="stage" width="1200" height="1200" aria-label="ภาพตัวอย่างลาย"></canvas></div><canvas id="mock" width="1200" height="1200" hidden aria-label="ภาพตัวอย่างบนสินค้า"></canvas></div>
+    <div class="row bar" id="bar-edit" hidden>
+      <small id="e-hint">แตะชิ้นเพื่อเลือก ลากเพื่อย้าย ลากจุดแดงเพื่อหมุนและย่อขยาย</small><button id="e-add">เพิ่มชิ้น</button><button id="e-free">ปลดล็อกทั้งหมด</button><button id="e-lock">ล็อก</button><button id="e-big">ใหญ่ขึ้น</button><button id="e-small">เล็กลง</button><button id="e-left" aria-label="หมุนทวนเข็ม">หมุน ↺</button><button id="e-right" aria-label="หมุนตามเข็ม">หมุน ↻</button><button id="e-flip">พลิก</button><button id="e-copy">ทำสำเนา</button><button id="e-swap">เปลี่ยนชิ้น</button><button id="e-front">ขึ้นหน้าสุด</button><button id="e-back">ลงหลังสุด</button><button id="e-fade">ทึบ 100%</button><button id="e-del">ลบ</button>
+    </div>
+    <div class="row bar" id="bar-pattern">
+      <select id="vn" aria-label="จำนวนการต่อซ้ำ"><option value="2">2 × 2</option><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="seam">ซูมรอยต่อ</option></select>
+      <button id="edit" class="ico" aria-label="เลือกและย้ายชิ้น" title="เลือกและย้ายชิ้น"><svg class="i"><use href="#i-arrow"/></svg></button><button id="hand" class="ico" aria-label="เลื่อนภาพ" title="เลื่อนภาพเมื่อซูม"><svg class="i"><use href="#i-hand"/></svg></button><button id="lines" class="ico" aria-label="เส้นขอบผืน" title="เส้นขอบผืน"><svg class="i"><use href="#i-grid"/></svg></button><button id="z-out" class="ico" aria-label="ซูมออก" title="ซูมออก"><svg class="i"><use href="#i-out"/></svg></button><button id="zoom-t" title="กลับไป 100%">100%</button><button id="z-in" class="ico" aria-label="ซูมเข้า" title="ซูมเข้า"><svg class="i"><use href="#i-in"/></svg></button><button id="focus" class="ico" aria-label="เต็มจอ" title="เต็มจอ"><svg class="i"><use href="#i-full"/></svg></button>
+    </div>
+    <p id="info"></p>
+  </div>
+
+  <div class="panel" id="right">
+    <section><h2>Composition</h2><select id="comp" aria-label="Composition"></select></section>
+    <section><div class="fields" id="sl-main"></div>
+      <button id="tab-explore" class="go wide">Explore variations</button><button id="shuffle" class="wide">Shuffle</button></section>
+    <section><h2>Pattern colors</h2><button class="wide" id="tn-go"><span id="tn-dots"></span>เปลี่ยนสีของลาย</button></section>
+    <section><h2>Background</h2><div class="row" id="quick"></div>
+      <label class="fl">Pattern<select id="bk-t"></select></label><small id="bk-note"></small>
+      <label class="fl" id="lay-l">วาง motifs<select id="lay"><option value="cells">เรียงตามช่องของลาย</option><option value="skip">เรียงแบบเว้นช่อง</option><option value="free">กระจายอิสระ</option><option value="none">ไม่ใส่ motifs</option></select></label>
+      <button class="wide" id="stroke-add">+ นำเข้าเส้นที่วาดเอง</button><input type="file" id="stroke-file" accept="image/*" multiple hidden>
+      <small>วาดแถบสีหนึ่งเส้นใน Procreate แล้วส่งออกเป็น PNG พื้นใส</small>
+      <details id="bk-more"><summary>Customize pattern</summary><div id="bk-pals"></div><div class="fields" id="bk-ui"></div></details></section>
+    <section><details id="more"><summary>Repeat &amp; fine tune</summary><small id="style-note"></small>
+      <label class="fl">แบบการต่อลาย<select id="rep"></select></label><small id="rep-note"></small>
+      <label class="fl">เลขชุดสุ่ม<input type="number" id="seed" min="1" max="999999" inputmode="numeric"></label>
+      <div class="fields" id="sl-more"></div><div><button id="recipe">เก็บเป็นสูตรของฉัน</button></div></details></section>
+  </div>
+  <div class="panel" id="panel-explore" hidden>
+    <button id="ex-back">← กลับไปที่ลาย</button><section><h2>Explore variations</h2><small>สร้างหลายแบบจากลายที่เปิดอยู่ แล้วเลือกแบบที่ชอบ ลายเดิมไม่เปลี่ยนจนกว่าจะกดใช้</small>
+      <div class="row" id="counts"></div><button class="go" id="gen">สร้างชุดใหม่</button></section>
+    <section><h2>ล็อกไว้ไม่ให้เปลี่ยน</h2><div id="locks"></div><small>ตำแหน่งชิ้นสุ่มใหม่เสมอ ยกเว้นชิ้นที่ล็อกไว้ในโหมดย้ายชิ้นเอง</small></section>
+  </div>
+
+  <div class="panel" id="panel-mock" hidden>
+    <section><h2>Favorites</h2><small id="fav-note">แตะ ♡ ที่มุมภาพ เพื่อเก็บภาพที่ใช้บ่อยไว้ตรงนี้</small><div class="mocks" id="favs"></div></section>
+    <section><h2>ภาพปก</h2><div class="mocks" id="covers"></div></section>
+    <section><h2>ภาพ Mockup</h2><div class="mocks" id="mocks"></div></section>
+    <section><h2>สีฉากหลัง</h2><div class="row" id="walls"></div><label class="row">เลือกสีเอง <input type="color" id="wall" value="#f2b8c6"></label><small id="wall-note"></small></section>
+    <section><h2>โทนภาพ</h2><div class="row" id="looks"></div><small>ปรับเฉพาะบรรยากาศของรูปเป็นหลัก สีของลายจะเปลี่ยนเพียงเล็กน้อย</small></section>
+    <section><h2>ป้ายข้อความ</h2><div class="row" id="shapes"></div>
+      <div id="label-more" class="fields">
+        <label>ชื่อลาย<input type="text" id="l-title" maxlength="40" placeholder="Farmers Market"></label>
+        <label>รายละเอียด บรรทัดละหนึ่งข้อ<textarea id="l-lines" rows="4" maxlength="200"></textarea></label>
+        <div class="row"><label class="row">ตำแหน่ง <select id="l-pos"></select></label><label class="row">ตัวอักษร <select id="l-font"><option value="classic">คลาสสิก</option><option value="clean">เรียบ</option><option value="hand">ลายมือ</option></select></label><label class="row">สีป้าย <input type="color" id="l-color"></label></div>
+        <small>เขียนเฉพาะสิ่งที่คนซื้อจะได้จริง เช่น ขนาดไฟล์และสิทธิ์การใช้งาน</small>
+      </div>
+    </section>
+    <section><h2>ปรับภาพ</h2>
+      <label class="s">ขนาดลาย<input type="range" id="zoom" min="40" max="220" step="5"><output id="zoom-o"></output></label>
+      <button class="go" id="save-mock">บันทึกภาพนี้</button>
+      <small id="mock-note">รูปถ่ายจาก Unsplash ใช้เชิงพาณิชย์ได้ ห้ามขายรูปเปล่าโดยไม่ดัดแปลง ใน listing ควรเขียนว่าเป็นไฟล์ดิจิทัล ไม่ได้ส่งสินค้าจริง</small>
+    </section>
+  </div>
+</main>
+<footer><span id="seam" role="status"></span><button id="count" title="เปิดรายการโปรเจกต์"></button></footer>
+<dialog id="export">    <section><h2>ตรวจคุณภาพลาย</h2><div class="row"><button id="study">ตรวจลายนี้</button></div><ul id="findings"></ul><small>เป็นคำแนะนำเท่านั้น เครื่องมือไม่แก้ลายให้เอง</small></section>    <section><h2>บันทึกลาย</h2>
+      <label class="fl">ชื่อไฟล์<input type="text" id="name" maxlength="60"></label>
+      <div class="row"><select id="size" aria-label="ขนาดไฟล์"><option value="2000">2000 × 2000 px</option><option value="2400">2400 × 2400 px</option><option value="3000">3000 × 3000 px</option><option value="3600" selected>3600 × 3600 px</option><option value="4096">4096 × 4096 px</option><option value="4500">4500 × 4500 px</option><option value="5000">5000 × 5000 px</option><option value="custom">กำหนดเอง</option></select><input type="number" id="size-c" min="500" max="6000" value="3600" aria-label="ขนาดเอง หน่วยพิกเซล" hidden>
+        <select id="dpi" aria-label="DPI"><option value="300">300 DPI</option><option value="150">150 DPI</option></select><select id="fmt" aria-label="ชนิดไฟล์"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option></select></div>
+      <div class="row"><button class="go" id="save">บันทึกลาย</button></div>
+      <small>ระบบตรวจรอยต่อที่ขนาดเต็มก่อนทุกครั้ง ถ้าไม่ผ่านจะไม่สร้างไฟล์ให้</small>
+    </section>
+    <section><h2>ชุดไฟล์ ZIP</h2>
+      <div><label class="chk"><input type="checkbox" id="z-png" checked>ลาย PNG มีสีพื้น</label><label class="chk"><input type="checkbox" id="z-jpg" checked>ลาย JPG</label><label class="chk"><input type="checkbox" id="z-clear">ลาย PNG พื้นใส</label><label class="chk"><input type="checkbox" id="z-prev">ภาพตัวอย่างต่อ 2×2</label><label class="chk"><input type="checkbox" id="z-mock">Mockup ใน Favorites (สำหรับลงหน้าร้าน ไม่ใช่ไฟล์ส่งลูกค้า)</label></div>
+      <div class="row"><button id="save-zip">สร้าง ZIP</button></div>
+      <small>ใช้ขนาดและ DPI ที่เลือกด้านบน</small>
+    </section>
+    <div class="row"><button id="x-close">ปิด</button></div></dialog>
+<dialog id="tips" aria-labelledby="tips-h"><div class="top"><div class="row"><h2 id="tips-h">Tips &amp; Tricks</h2><button id="tips-x">ปิด</button></div><div role="tablist" class="tabs"><button role="tab" data-t="pattern">จัดลาย</button><button role="tab" data-t="motif">วาด Motifs</button></div></div><div id="tips-body"></div></dialog>
+<dialog id="projects"><h2>โปรเจกต์</h2>
+  <label class="fl">ชื่อโปรเจกต์ที่เปิดอยู่<input type="text" id="p-name" maxlength="60"></label>
+  <div class="row"><button class="go" id="p-new">โปรเจกต์ใหม่</button><button id="p-copy">ทำสำเนา</button><button id="p-out">สำรองเป็นไฟล์</button><button id="p-in">นำเข้าไฟล์</button></div>
+  <input type="file" id="p-file" accept=".json,application/json" hidden>
+  <div id="p-list"></div>
+  <small>งานบันทึกเองในเบราว์เซอร์ของเครื่องนี้ ถ้าจะย้ายไปเครื่องอื่นหรือกันข้อมูลหาย ให้กดสำรองเป็นไฟล์</small>
+  <div class="row"><button id="p-close">ปิด</button></div></dialog>
+<dialog id="done"><h2 id="done-t"></h2><p id="done-p"></p><img id="done-img" alt="ภาพที่พร้อมบันทึก"><small id="done-tip">บน iPad และมือถือ แตะภาพค้างไว้เพื่อบันทึกลงรูปภาพได้ด้วย</small><div class="row" style="margin-top:12px"><button class="go" id="done-save">บันทึกไฟล์</button><button id="done-x">ปิด</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="layouts.js"></script>
+<script src="strokes.js"></script>
+<script src="pattern.js"></script>
+<script src="files.js"></script>
+<script src="tint.js"></script>
+<script src="tips.js"></script>
+<script src="motifs.js"></script>
+<script src="mockup.js"></script>
+<script src="app.js"></script>
+</body></html>
